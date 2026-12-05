@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 240px; margin: 0; padding: 16px; font-family: -apple-system, system-ui, sans-serif;
+           background: #11161a; color: #e8eee9; }
+    h1 { font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    h1 img { width: 22px; height: 22px; }
+    .row { margin: 14px 0; }
+    label { display: block; font-size: 12px; color: #9fb3a5; margin-bottom: 6px; }
+    input[type=range] { width: 100%; accent-color: #3fae5a; }
+    .toggle { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+    .switch { position: relative; width: 42px; height: 24px; }
+    .switch input { display: none; }
+    .slider { position: absolute; inset: 0; background: #39444a; border-radius: 24px; cursor: pointer; transition: .2s; }
+    .slider:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+                     background: #fff; border-radius: 50%; transition: .2s; }
+    .switch input:checked + .slider { background: #3fae5a; }
+    .switch input:checked + .slider:before { transform: translateX(18px); }
+    p { font-size: 11px; color: #6f8277; margin: 12px 0 0; }
+  </style>
+</head>
+<body>
+  <h1><img src="icons/icon48.png" alt="">Weld Shield</h1>
+  <div class="toggle">
+    <span>Protection</span>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
+  </div>
+  <div class="row">
+    <label for="sensitivity">Sensitivity</label>
+    <input type="range" id="sensitivity" min="0" max="100">
+  </div>
+  <div class="row">
+    <label for="darkness">Shield darkness</label>
+    <input type="range" id="darkness" min="30" max="100">
+  </div>
+  <p>Covers bright flashes in videos with a dark lens, like a welding mask.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
